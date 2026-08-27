@@ -1,13 +1,26 @@
 [
   {
+    "slug": "hatun-rumi",
+    "title": "Hatum Rumi: Un manantial del Ucayali",
+    "category": "Informativo",
+    "date": "25 Ago 2026",
+    "readTime": "5 min de lectura",
+    "excerpt": "Un paraiso para el turismo en Ucayali",
+    "lat": -9.311166,
+    "lng": -74.499784,
+    "imageUrl": "https://cdn.bartolomesogo.com/blog/blog-hatum-rumi.webp",
+    "imgthumbnails": "https://cdn.bartolomesogo.com/thumbnails/th-hatum-rumi-banner.webp"
+  },
+  {
     "slug": "october-big-day-2024",
     "title": "October Big Day 2024 en la Reserva Comunal El Sira",
-    "category": "Exploracion",
+    "category": "Exploración Selva",
     "date": "11 Oct 2024",
-    "readTime": "10 min de lectura",
+    "readTime": "4 min de lectura",
     "excerpt": "Exploración en Hatum Rumi para el Obtober Big Day",
     "lat": -9.299503760781132,
     "lng": -74.49427704864952,
-    "imageUrl": "https://cdn.bartolomesogo.com/md/paisajes/selva/md-foto-hautmrumi.webp"
+    "imageUrl": "https://cdn.bartolomesogo.com/md/paisajes/selva/md-foto-hautmrumi.webp",
+    "imgthumbnails": "https://cdn.bartolomesogo.com/thumbnails/th-obd-2024.webp"
   }
 ]

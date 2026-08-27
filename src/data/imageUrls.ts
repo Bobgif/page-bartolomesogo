@@ -70,6 +70,18 @@ export const IMAGES: ImageCollection = {
       url: "https://cdn.bartolomesogo.com/md/paisajes/selva/md-foto-hautmrumi.webp",
       alt: "Panorámica del mirador de Hatum Rumi, tomada durante la expedición a la cordillera del Sira"
     },
+    guardaparques: {
+      url: "https://cdn.bartolomesogo.com/md/hatum_rumi/md-hatumrumi1.webp",
+      alt: "Guardaparques de la Reserva Comunal El Sira, tomada durante la expedición a Hatun Rumi en Iparia"
+    },
+    brianhatumrumi: {
+      url: "https://cdn.bartolomesogo.com/md/hatum_rumi/md-hatumrumi2.webp",
+      alt: "Brian Crnobrna, cientifico herpetólogo en el río Tabacoa de Hatum Rumi"
+    },
+    riohatunrumi: {
+      url: "https://cdn.bartolomesogo.com/md/hatum_rumi/md-hatumrumi8.webp",
+      alt: "Río Tabacoa en Hatum Rumi, tomada durante la expedición a la cordillera del Sira"
+    }
   },
   sliderHome: {
     paisajeAmazonico: {

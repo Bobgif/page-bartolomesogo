@@ -1,3 +1,4 @@
+// Este script genera un archivo JSON con los waypoints de los posts del blog y otro archivo JSON con las categorías únicas.
 import fs from 'fs';
 import path from 'path';
 import fm from 'front-matter';
@@ -30,7 +31,9 @@ const waypoints = files.map(file => {
     excerpt: attributes.excerpt || attributes.description || '', 
     lat: attributes.coordinates ? attributes.coordinates[0] : null, 
     lng: attributes.coordinates ? attributes.coordinates[1] : null,
-    imageUrl: attributes.imgthumbnails || attributes.imageUrl || null
+   // Dentro del .map() en tu script:
+imageUrl: attributes.imageUrl || null,
+imgthumbnails: attributes.imgthumbnails || attributes.imageUrl || null // (Usa la miniatura, si no la hay, usa la grande de respaldo)
   };
 }).filter(point => point !== null);
 

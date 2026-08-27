@@ -1,10 +1,12 @@
-//BlogPost.tsx
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import frontMatter from 'front-matter';
 import { IMAGES } from '../../data/imageUrls';
+import { SEO } from '../../components/SEO';
+
+const R2_DOMAIN = 'https://cdn.bartolomesogo.com';
 
 interface FrontMatterAttributes {
   title: string;
@@ -12,9 +14,10 @@ interface FrontMatterAttributes {
   date: string;
   readTime: string;
   imageUrl: string;
+  excerpt?: string;
+  description?: string;
 }
 
-// 1. Modificamos las props para recibir lo que Markdown nos manda (src y alt)
 interface SmartImageProps {
   src?: string;
   alt?: string;
@@ -23,21 +26,17 @@ interface SmartImageProps {
 export const SmartImage: React.FC<SmartImageProps> = ({ src, alt }) => {
   if (!src) return null;
 
-  // 2. ¿Es un enlace normal de internet o local? (https://... o /imagenes/...)
   if (src.startsWith('http') || src.startsWith('/')) {
     return <img src={src} alt={alt} loading="lazy" className="w-full rounded-xl shadow-md my-8" />;
   }
 
-  // 3. Si no es un enlace, asumimos que es una CLAVE de tu diccionario
   const imgKey = src as keyof typeof IMAGES.blogMd;
   const imgData = IMAGES.blogMd[imgKey]; 
 
-  // Si escribiste mal la clave en el Markdown, te avisa en rojo en vez de romper la página
   if (!imgData) {
     return <div className="p-4 bg-red-50 text-red-500 text-xs text-center border border-red-200 rounded-xl my-8">⚠️ Clave de imagen no encontrada en diccionario: {src}</div>;
   }
 
-  // Renderiza desde el diccionario
   return (
     <figure className="my-8">
       <img 
@@ -46,7 +45,6 @@ export const SmartImage: React.FC<SmartImageProps> = ({ src, alt }) => {
         loading="lazy"
         className="w-full h-auto object-cover rounded-xl shadow-md"
       />
-      {/* Opcional: Muestra la descripción debajo de la foto */}
       {(imgData.alt || alt) && (
         <figcaption className="text-center text-xs font-mono text-gray-400 mt-3 uppercase tracking-wider">
           {imgData.alt || alt}
@@ -75,9 +73,21 @@ export const BlogPost: React.FC = () => {
   const content = mdFiles[fileKey] as string;
   const { attributes, body } = frontMatter<FrontMatterAttributes>(content);
 
+  // 🛡️ URL de imagen unificada (tanto para el Banner como para el SEO)
+  const fullImageUrl = attributes.imageUrl.startsWith('http') 
+    ? attributes.imageUrl 
+    : `${R2_DOMAIN}/${attributes.imageUrl}`;
+
   return (
     <article className="max-w-4xl mx-auto py-10 px-4 md:px-0">
       
+      {/* INSERCIÓN DEL SEO DINÁMICO */}
+      <SEO 
+        title={attributes.title}
+        description={attributes.excerpt || attributes.description || 'Crónica de expedición en la Amazonía peruana.'}
+        image={fullImageUrl}
+      />
+
       <Link to="/blog" className="text-sm font-mono text-gray-500 hover:text-barto-gold transition-colors mb-10 inline-block uppercase tracking-widest">
         &larr; Volver al diario
       </Link>
@@ -96,27 +106,24 @@ export const BlogPost: React.FC = () => {
         </div>
       </header>
 
+      {/* Imagen de portada principal con ruta blindada al CDN */}
       <div className="w-full h-64 md:h-[500px] mb-12 overflow-hidden rounded-xl shadow-lg border border-barto-border">
         <img 
-          src={attributes.imageUrl} 
+          src={fullImageUrl} 
           alt={attributes.title} 
-          className="w-full h-full object-cover  hover:grayscale-0 transition-all duration-700" 
+          className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700" 
         />
       </div>
 
       <div className="prose prose-lg max-w-3xl mx-auto text-gray-700 font-sans prose-headings:text-barto-dark prose-a:text-barto-gold">
-        
         <ReactMarkdown 
           rehypePlugins={[rehypeRaw]}
-          // 4. AQUÍ OCURRE LA MAGIA DE REACT-MARKDOWN
           components={{
-            // Interceptamos la creación de imágenes y usamos nuestro SmartImage
             img: (props) => <SmartImage src={props.src} alt={props.alt} />
           }}
         >
           {body}
         </ReactMarkdown>
-
       </div>
     </article>
   );

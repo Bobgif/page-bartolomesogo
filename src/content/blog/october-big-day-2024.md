@@ -1,11 +1,11 @@
 ---
 title: "October Big Day 2024 en la Reserva Comunal El Sira"
-category: "Exploracion"
+category: "Exploración Selva"
 description: "Exploración en Hatum Rumi para el Obtober Big Day"
 date: "11 Oct 2024"
-readTime: "10 min de lectura" 
+readTime: "" 
 imageUrl: https://cdn.bartolomesogo.com/md/paisajes/selva/md-foto-hautmrumi.webp
-imgthumbnails: https://cdn.bartolomesogo.com/md/paisajes/selva/md-foto-hautmrumi.webp
+imgthumbnails: https://cdn.bartolomesogo.com/thumbnails/th-obd-2024.webp 
 coordinates: [-9.299503760781132, -74.49427704864952]
 slug: "october-big-day-2024"
 ---
@@ -17,6 +17,8 @@ equipo sernanp sira
 
 Nuestra llegada al puerto de Iparía fue a las 6:18 p.m. íbamos viajando 6 horas desde que salimos del puerto de Pucallpa. Nos esperaban algunos guarda parques que nos iban a trasladar hasta el centro poblado de Vista Alegre. A las 9:30 p.m. llegamos al poblado, nos detuvimos en el camino porque la lluvia justo nos alcanzó en medio camino. También el pretexto era mirar el partido de Perú. 
 
+![Equipo de avistadores de aves en el Mirador de Hatun Rumi ](https://cdn.bartolomesogo.com/md/hatum_rumi/md-hatumrumi11.webp)
+
 ### 4:30 a.m. Inicio del avistamiento
 
 Durante la noche desde las 2 a.m. no tuve sueño. Quería salir de una vez a pajarear, creo que fue el ambiente donde estaba durmiendo porque demoro un poco en adaptarme para poder dormir tranquilamente. 
@@ -25,7 +27,7 @@ Habíamos planificado junto al equipo Diego, Lucero, Nastia, Deyli y yo alistarn
 
 ## Hatun Rumi
 
-![](paisajehatumrumi)
+![Guardaparques del SERNANP SIRA junto al equipo de ASSOVE en Hatun Rumi ](https://cdn.bartolomesogo.com/md/hatum_rumi/md-hatumrumi12.webp)
 
 Exactamente comencé a hacer mi lista de ebird desde el camino saliendo de Vista Alegre hacia Iparía(moto) y luego comencé la lista desde que comenzamos a caminar en la ruta a Hatum Rumi.
 
