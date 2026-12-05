@@ -1,6 +1,9 @@
 
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 
+import { CookieBanner } from './components/CookieBanner';
+
+
 /* Componentes del portafolio */
 import { MainLayout } from './layout/MainLayout';
 import { Home } from './pages/Home';
@@ -17,7 +20,9 @@ import { BlogPost } from './blog/pages/BlogPost';
 
 export function App() {
   return (
+    
     <BrowserRouter>
+    <CookieBanner />
       <Routes>
      
         {/* Rutas del portafolio */}
@@ -29,7 +34,8 @@ export function App() {
           <Route path="/servicios" element={<Services />} />
           <Route path="*" element={<NotFound />} />
           <Route path="/underconstruction" element={<UnderConstruction />} />
-      
+         
+
         </Route>
 
 

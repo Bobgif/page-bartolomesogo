@@ -1,9 +1,14 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 
 export const UnderConstruction: React.FC = () => {
   return (
     <div className="min-h-screen bg-barto-dark text-white flex flex-col justify-between px-6 py-12 relative overflow-hidden select-none">
-      
+      <Helmet>
+        <title>Perú Wild | En Construcción</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+
       {/* Fondo decorativo con rejilla sutil de mapa / topografía */}
       <div className="absolute inset-0 bg-[radial-gradient(#2D4A43_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none" />
 

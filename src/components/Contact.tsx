@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+ interface Web3FormsResponse {
+  success: boolean;
+  message?: string;
+}
+
 export function Contact() {
   const {
     register,
@@ -16,6 +21,8 @@ export function Contact() {
 
   const apiKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
 
+ 
+
   const onSubmit = async (data: any) => {
     try {
       const formData = new FormData();
@@ -30,7 +37,7 @@ export function Contact() {
         body: formData,
       });
 
-      const res = await response.json();
+      const res = (await response.json()) as Web3FormsResponse;
 
       if (res.success) {
         setIsSuccess(true);
